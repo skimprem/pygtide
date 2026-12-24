@@ -5,7 +5,7 @@ Author: Gabriel C. Rau (gabriel@hydrogeo.science)
 Website: https://hydrogeo.science
 """
 import pygtide.etpred as etpred
-from pkg_resources import resource_filename
+import os
 from pathlib import Path
 import numpy as np
 import time as tt
@@ -26,7 +26,7 @@ class update_etpred_db(object):
     """
     def __init__(self, msg=True):
         self.msg = msg
-        self.data_dir = resource_filename('pygtide', 'commdat/')
+        self.data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'commdat', '')
         etpred.params.comdir = self.data_dir + ' ' * (256 - len(self.data_dir))
         # set OS dependent module output
         etpred.params.nullfile = os.devnull + ' ' * (10 - len(os.devnull))
